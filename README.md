@@ -1,27 +1,47 @@
-# @huberyyang/todo-fx
+<h1 align="center">
+<picture>
+  <source media="(max-width: 540px)" srcset="./.github/media/cover-small.png">
+  <img width="100%" src="./.github/media/cover.png" alt="todo-fx · HuberyYang Studio">
+</picture>
+</h1>
 
-可复用的页面特效库：框架无关的内核 + Vue 壳。真文本始终留在 DOM 里，特效只把它涂透明，
-所以布局不抖、能被选中和朗读，浏览器不支持时什么都不用做就是正确的降级。
+<p align="center">Keep text selectable and readable while an effect plays.</p>
 
-> 开发中，尚未发布到 npm。安装与用法在第一版（`0.1.0`）发布时补齐。
+<p align="center"><strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a>　　<strong><a href="src/index.ts">Core</a></strong> · <a href="src/vue/">Vue</a> · <a href="#checks">Tests</a></p>
 
-## 开发
+<p align="center"><a href="./package.json"><img alt="Stage · dev" src="https://img.shields.io/badge/Stage-dev-485366?style=flat"></a> <a href="src/vue/"><img alt="Vue · adapter" src="https://img.shields.io/badge/Vue-adapter-485366?style=flat"></a> <a href="https://github.com/HuberyYang-Studio/todo-fx/actions/workflows/ci.yml"><img alt="CI · —" src="https://github.com/HuberyYang-Studio/todo-fx/actions/workflows/ci.yml/badge.svg"></a> <a href="./LICENSE"><img alt="License · MIT" src="https://img.shields.io/badge/License-MIT-c89627?style=flat"></a></p>
 
-需要 Node 24（或 22.22.1 以上）与 pnpm 12.5.1。
+## Try it in the playground
 
-```bash
+> In development. This guide uses the source tree. There is no published npm installation step here.
+
+Select a line of animated text, copy it and paste it into a plain text editor. The original characters should come through. Compare the host fixture with the Vue fixture.
+
+Use Node.js 24 or Node.js 22.22.1 or later in the 22.x line, with pnpm 12.5.1. The second command downloads the browser engines used by the tests.
+
+```sh
 pnpm install
 pnpm exec playwright install chromium firefox webkit
+pnpm play
 ```
 
-| 命令 | 作用 |
-| :--- | :--- |
-| `pnpm play` | 启动 playground：宿主场景夹具与 Vue 夹具页 |
-| `pnpm build` | 构建 `dist`，同时跑 publint 与 attw |
-| `pnpm typecheck` | `vue-tsc --noEmit`，覆盖 `.ts` 与 `.vue` |
-| `pnpm lint` | ESLint，含依赖方向守卫 |
-| `pnpm test` | 全部测试：`unit`、`browser`（三内核）、`dist`（先构建） |
+## Where the text lives
 
-## License
+The [core](src/index.ts) keeps real text in the DOM. During the effect the text can be transparent, but it still takes up space and remains available for selection and assistive technology. Unsupported browsers can show the original text.
 
-[MIT](./LICENSE)
+Start in [effects](src/effects/) to follow a visual effect. The [Vue adapter](src/vue/) connects it to Vue components.
+
+## Checks
+
+| Command | Scope |
+| --- | --- |
+| `pnpm typecheck` | TypeScript and Vue files |
+| `pnpm lint` | ESLint and import boundaries |
+| `pnpm build` | Build `dist` and run publint and attw |
+| `pnpm test` | Unit tests, Chromium, Firefox, WebKit and the built package |
+
+After a rendering change, check selection, line wrapping and the plain-text fallback as well as the animation.
+
+---
+
+[**HuberyYang Studio**](https://github.com/HuberyYang-Studio) · [MIT](./LICENSE) · [Hubery Yang](https://github.com/Hub-yang)
